@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 01/11/2026 đến 31/12/2026
 
-![Ảnh đại diện của bạn](/fcaj-LyDiepCamHuy/images/avatar.png)
+![Ảnh đại diện của bạn](/fcaj-LyDiepCamHuy/images/anh1.jpg)
 
 
 
