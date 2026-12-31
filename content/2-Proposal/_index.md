@@ -30,7 +30,7 @@ Project V removes per-seat SaaS subscription costs for small teams and provides 
 ### 3. Solution Architecture
 Project V runs a containerized web stack in ap-southeast-1 (Singapore) with strict network boundaries and no static AWS credentials stored on the host. Public HTTP/HTTPS traffic enters through Caddy on EC2, which automatically provisions Let's Encrypt TLS certificates and proxies requests to the React frontend (project-v-web) and Node.js API (project-v-api). The API connects privately to RDS PostgreSQL (pgvector) inside the VPC via security-group rules and uses its EC2 Instance Profile IAM role to access Amazon S3, SSM Parameter Store, and CloudWatch Logs.
 
-![Project V AWS Solution Architecture](/fcaj-internship-report/images/project-v-architecture.png)
+![Project V AWS Solution Architecture](/images/project-v-architecture.png)
 *Figure 1: Project V AWS Solution Architecture in ap-southeast-1 (Singapore) — Terraform-managed, zero-SSH stack with EC2 (Caddy HTTPS), RDS PostgreSQL (pgvector), S3, SSM, CloudWatch Logs, and GitHub Actions OIDC.*
 
 
