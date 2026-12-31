@@ -19,7 +19,7 @@ pre: " <b> 1.11. </b> "
 | 3   | - Verify GitHub Actions OIDC federation in the AWS Console and workflow files <br> - Confirm no static AWS access keys are stored in repository secrets                                                                                 | 17/12/2026 | 17/12/2026      | GitHub Actions OIDC Docs                  |
 | 4   | - **Practice:** <br>&emsp; + Review container rollout steps via SSM Run Command <br>&emsp; + Check IMDSv2 enforcement and EC2 host readiness <br>&emsp; + Confirm Caddy TLS/reverse-proxy assumptions                                      | 18/12/2026 | 18/12/2026      | AWS Systems Manager Docs                  |
 | 5   | - Prepare the walkthrough demo script: <br>&emsp; + Sign-in and BYOK API key submission <br>&emsp; + Multi-agent streaming and failover check <br>&emsp; + Telemetry and log review                                                        | 19/12/2026 | 19/12/2026      | Demo Checklist                            |
-| 6   | - Update the architecture diagram asset (`project-v-architecture.png`) <br> - Verify attached reference files and image links across the report                                                                                               | 21/12/2026 | 21/12/2026      | `static/images/`                          |
+| 6   | - Update the architecture diagram asset (`project-v-architecture.png`) <br> - Verify attached reference files and image links across the report                                                                                               | 21/12/2026 | 21/12/2026      | `static/fcaj-LyDiepCamHuy/images/`                          |
 
 ### Week 11 Achievements:
 

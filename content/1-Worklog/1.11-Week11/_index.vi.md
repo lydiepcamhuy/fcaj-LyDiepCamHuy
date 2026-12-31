@@ -19,7 +19,7 @@ pre: " <b> 1.11. </b> "
 | 3 | - Kiểm tra liên kết GitHub Actions OIDC trên AWS Console và file workflow <br> - Đảm bảo không lưu khóa truy cập AWS tĩnh trong GitHub Secrets | 17/12/2026 | 17/12/2026 | Tài liệu GitHub Actions OIDC |
 | 4 | - **Thực hành:** <br>&emsp; + Rà soát các bước cập nhật container qua SSM Run Command <br>&emsp; + Kiểm tra bắt buộc IMDSv2 và độ sẵn sàng của máy chủ EC2 <br>&emsp; + Xác nhận giả định TLS/reverse proxy của Caddy | 18/12/2026 | 18/12/2026 | Tài liệu AWS Systems Manager |
 | 5 | - Chuẩn bị kịch bản demo: <br>&emsp; + Đăng nhập và gửi khóa API BYOK <br>&emsp; + Kiểm tra streaming đa tác tử và failover <br>&emsp; + Xem telemetry và log | 19/12/2026 | 19/12/2026 | Danh sách kiểm tra demo |
-| 6 | - Cập nhật tệp sơ đồ kiến trúc (`project-v-architecture.png`) <br> - Kiểm tra các file đính kèm và đường dẫn ảnh trong báo cáo | 21/12/2026 | 21/12/2026 | `static/images/` |
+| 6 | - Cập nhật tệp sơ đồ kiến trúc (`project-v-architecture.png`) <br> - Kiểm tra các file đính kèm và đường dẫn ảnh trong báo cáo | 21/12/2026 | 21/12/2026 | `static/fcaj-LyDiepCamHuy/images/` |
 
 ### Thành tựu Tuần 11:
 
