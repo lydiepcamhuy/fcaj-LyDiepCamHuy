@@ -1,0 +1,41 @@
+---
+title: "Internship Report"
+date: 2024-01-01
+weight: 1
+chapter: false
+---
+
+    
+# Internship Report
+ 
+    
+### Student Information:
+&emsp; **Full Name:** Lý Diệp Cẩm Huy
+
+&emsp; **Phone Number:** 0938319238
+
+&emsp; **Email:** huyldcgcs220811@fpt.edu.vn
+
+&emsp; **University:** University of FPT Greenwich 
+
+&emsp; **Major:** Information Technology
+
+&emsp; **Class:** OJT2_FA26
+
+&emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
+
+&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
+
+&emsp; **Internship Duration:** From 01/11/2026 to 31/12/2026
+
+![Your profile picture](/images/anh1.jpg)
+
+### Report Content
+
+1.  [Worklog](1-Worklog/)
+2.  [Proposal](2-Proposal/)
+3.  [BlogsPosted](3-BlogsPosted/)
+4.  [Events Participated](4-EventParticipated/)
+5.  [Workshop](5-Workshop/)
+6.  [Self-evaluation](6-Self-evaluation/)
+7.  [Sharing and Feedback](7-Feedback/)
