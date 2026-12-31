@@ -1,59 +1,29 @@
 ---
-title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký Tuần 8"
+date: 2026-11-24
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 8:
 
-### Mục tiêu tuần 8:
+- Kiểm chứng việc dựng và thu hồi hạ tầng AWS theo nhu cầu bằng IaC (`terraform apply` / `terraform destroy`).
+- Xác minh kết nối mạng riêng tư giữa EC2 và Amazon RDS PostgreSQL 16 (`pgvector`).
+- Kiểm tra cấu hình bảo mật lưu trữ đối tượng riêng tư cho bucket S3 Knowledge Vault.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Công việc thực hiện trong tuần:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Rà soát cấu hình Terraform cho VPC, IAM instance profile của EC2 và bucket S3 Knowledge Vault riêng tư <br> - Kiểm tra bảo vệ S3: mã hóa AES-256, Block Public Access và `BucketOwnerEnforced` | 24/11/2026 | 24/11/2026 | Tài liệu Terraform & Amazon S3 |
+| 3 | - Kiểm tra cấu hình Amazon RDS PostgreSQL 16 (`db.t4g.micro`): <br>&emsp; + Lưu trữ `gp3` được mã hóa <br>&emsp; + `publicly_accessible = false` <br>&emsp; + Cổng `5432` chỉ mở cho security group của EC2 | 25/11/2026 | 25/11/2026 | Tài liệu Amazon RDS |
+| 4 | - **Thực hành:** <br>&emsp; + Chạy `terraform plan` và `terraform apply` trên môi trường thử nghiệm <br>&emsp; + Xác minh kết nối riêng tư API ↔ RDS trong VPC <br>&emsp; + Kiểm thử tải lên và đọc tài liệu mẫu trên S3 | 27/11/2026 | 27/11/2026 | AWS CLI & Management Console |
+| 5 | - Kiểm thử đầu-cuối luồng streaming đa tác tử và failover trên cụm thử nghiệm <br> - Kiểm tra log container và healthcheck lúc khởi động | 28/11/2026 | 28/11/2026 | Ghi chú tích hợp Project V |
+| 6 | - Chạy `terraform destroy` sau kiểm thử để đưa chi phí nhàn rỗi về gần `$0.00` <br> - Ghi nhận thời gian dựng/hủy (~5–8 phút) phục vụ tài liệu tối ưu chi phí | 29/11/2026 | 29/11/2026 | Nhật ký kiểm soát chi phí |
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Thành tựu Tuần 8:
 
-
-### Kết quả đạt được tuần 8:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Xác nhận bản thiết kế Terraform có thể dựng và thu hồi toàn bộ stack AWS của Project V trong khoảng 5–8 phút.
+- Đảm bảo cô lập VPC riêng tư giữa máy chủ EC2 và RDS PostgreSQL 16 (`pgvector`), không mở cổng `5432` ra internet.
+- Kiểm chứng bucket S3 Knowledge Vault bật mã hóa AES-256, `BucketOwnerEnforced` và chặn toàn bộ truy cập công khai.
+- Hoàn tất kiểm thử tích hợp streaming, cơ sở dữ liệu và S3 trong khi giữ chi phí thử nghiệm thấp nhờ `terraform destroy`.

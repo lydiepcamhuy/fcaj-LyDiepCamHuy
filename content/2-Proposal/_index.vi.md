@@ -31,7 +31,7 @@ Project V loại bỏ phí thuê bao SaaS theo đầu người cho nhóm nhỏ v
 ### 3. Kiến trúc giải pháp
 Project V chạy một ngăn xếp web đóng gói bằng container tại ap-southeast-1 (Singapore) với ranh giới mạng chặt chẽ và không lưu bất kỳ khóa truy cập AWS tĩnh nào trên máy chủ. Lưu lượng HTTP/HTTPS công khai đi qua Caddy trên Amazon EC2; Caddy tự động cấp chứng chỉ TLS Let's Encrypt rồi chuyển tiếp yêu cầu tới giao diện React (project-v-web) và API Node.js (project-v-api). Lớp API kết nối nội bộ tới Amazon RDS PostgreSQL (pgvector) bên trong VPC thông qua quy tắc Security Group, đồng thời dùng IAM role gắn trên EC2 Instance Profile để truy cập Amazon S3, SSM Parameter Store và Amazon CloudWatch Logs.
 
-![Kiến trúc Giải pháp AWS của Project V](/fcaj-internship-report/images/project-v-architecture.png)
+![Kiến trúc Giải pháp AWS của Project V](/images/project-v-architecture.png)
 *Hình 1: Kiến trúc Giải pháp AWS của Project V tại ap-southeast-1 (Singapore) — ngăn xếp zero-SSH quản lý bằng Terraform gồm Amazon EC2 (Caddy HTTPS), Amazon RDS PostgreSQL (pgvector), Amazon S3, SSM, Amazon CloudWatch Logs và GitHub Actions OIDC.*
 
 ### Các dịch vụ AWS sử dụng
@@ -73,7 +73,7 @@ Project V chạy một ngăn xếp web đóng gói bằng container tại ap-sou
 ### 6. Ước tính ngân sách
 Bạn có thể xem bảng ước tính trực tiếp trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=8c2e71734d5147827573f926fa9d6f0b9d536047),
 
-hoặc mở [Tệp Ước tính Ngân sách (PDF)](/fcaj-internship-report/images/project-v-budget.pdf).
+hoặc mở [Tệp Ước tính Ngân sách (PDF)](/images/project-v-budget.pdf).
 
 ### Chi phí hạ tầng
 - **Các dịch vụ AWS (ap-southeast-1 — Singapore, tính theo On-Demand 24/7 trước tín dụng Free Tier):**

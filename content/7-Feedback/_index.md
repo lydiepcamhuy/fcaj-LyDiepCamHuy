@@ -1,47 +1,53 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-12-31
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
-
 ### Overall Evaluation
 
 **1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+The working environment at FCAJ is open, friendly, and supportive. Whenever I ran into issues with AWS configuration, Hugo templates, or deployment workflows, teammates were willing to share practical tips and unblock me. Having a few more casual check-ins or short team-bonding sessions could make collaboration even closer.
 
 **2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+Mentors and admins provided clear guidance on program milestones, documentation standards, and AWS best practices while still giving us room to troubleshoot and solve problems independently. That balance helped me build stronger confidence when working with unfamiliar tooling.
 
 **3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+The work aligned closely with my Information Technology background while pushing me further into real-world cloud engineering. Working on **Project V** (EC2, RDS PostgreSQL with `pgvector`, S3, SSM Parameter Store, CloudWatch Logs, Terraform, and GitHub Actions OIDC) bridged the gap between university coursework and production-oriented workflows.
 
 **4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+Through the internship, I strengthened both technical and collaboration skills—ranging from IaC and cloud cost control to Git PR workflows, bilingual technical documentation, and structured demo preparation.
 
 **5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+Everyone was respectful, focused, and cooperative. When preparing shared deliverables like the proposal, workshop docs, and final report, teammates coordinated smoothly so the whole group could keep moving forward.
 
 **6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+The flexible schedule made it easy to balance university commitments and hands-on lab work. Having access to structured workshops, community events, and real AWS deployment practice was a strong highlight of the program.
 
 ---
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+
+- **What did you find most satisfying during your internship?**  
+  Seeing **Project V** come together end-to-end—from architecture design and backend streaming/RAG implementation to cloud deployment, observability, and clean documentation packaged in a working Hugo site.
+
+- **What do you think the program should improve for future interns?**  
+  Keeping shared templates (like the Hugo `fcj-workshop-template`) updated for newer tool versions, and providing a quick starter checklist for common setup/pathing issues so interns spend more time on AWS engineering and less on tooling friction.
+
+- **If recommending to a friend, would you suggest they intern here? Why or why not?**  
+  Yes. It is a solid, practical program for students who want hands-on AWS exposure, real team collaboration, and a portfolio-ready technical project.
 
 ---
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+
+- **Do you have any suggestions to improve the internship experience?**  
+  Adding a brief mid-program checkpoint to review both cloud architecture and worklog/report formatting would help interns stay on track ahead of the final deadline.
+
+- **Would you like to continue this program in the future?**  
+  Yes, I would be glad to stay connected with the FCAJ community and participate in future workshops or sharing sessions.
+
+- **Any other comments (free sharing):**  
+  Thank you to the FCAJ mentors, admins, and teammates for a practical, supportive, and memorable internship experience.

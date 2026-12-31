@@ -28,7 +28,7 @@ Across the rest of this lab, you walk through four core AWS practices:
 
 #### Architecture Diagram
 
-![Project V AWS Solution Architecture](/fcaj-internship-report/images/project-v-architecture.png)
+![Project V AWS Solution Architecture](/images/project-v-architecture.png)
 
 *Project V AWS Solution Architecture in ap-southeast-1 (Singapore) — Terraform-managed, zero-SSH stack with EC2 (Caddy HTTPS), private RDS PostgreSQL 16 (pgvector), S3 Knowledge Vault, SSM, CloudWatch Logs, and optional GitHub Actions OIDC.*
 

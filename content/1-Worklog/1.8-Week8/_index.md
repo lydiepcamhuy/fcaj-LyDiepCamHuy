@@ -1,57 +1,29 @@
 ---
 title: "Week 8 Worklog"
-date: 2024-01-01
-weight: 1
+date: 2026-11-24
+weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 8 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Validate ephemeral AWS infrastructure creation and teardown using Infrastructure as Code (`terraform apply` / `terraform destroy`).
+- Verify private network connectivity between EC2 and Amazon RDS PostgreSQL 16 (`pgvector`).
+- Confirm private object storage security settings for the Amazon S3 Knowledge Vault bucket.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task                                                                                                                                                                                                                                      | Start Date | Completion Date | Reference Material                        |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ----------------------------------------- |
+| 2   | - Review Terraform definitions for the VPC, EC2 instance profile IAM role, and private S3 Knowledge Vault bucket <br> - Verify S3 protections: AES-256 server-side encryption, Block Public Access, and `BucketOwnerEnforced`              | 24/11/2026 | 24/11/2026      | Terraform & Amazon S3 Docs                |
+| 3   | - Check Amazon RDS PostgreSQL 16 configuration (`db.t4g.micro`): <br>&emsp; + Encrypted `gp3` storage <br>&emsp; + `publicly_accessible = false` <br>&emsp; + Port `5432` restricted strictly to the EC2 security group                   | 25/11/2026 | 25/11/2026      | Amazon RDS Docs                           |
+| 4   | - **Practice:** <br>&emsp; + Run `terraform plan` and `terraform apply` in a test environment <br>&emsp; + Verify private API-to-RDS connectivity inside the VPC <br>&emsp; + Test sample document uploads and reads on S3                  | 27/11/2026 | 27/11/2026      | AWS CLI & Management Console              |
+| 5   | - Validate end-to-end multi-agent streaming and failover scenarios against the running test stack <br> - Check container logs and startup health checks                                                                                  | 28/11/2026 | 28/11/2026      | Project V Integration Notes               |
+| 6   | - Run `terraform destroy` after validation to bring idle spend back near `$0.00` <br> - Record approximate spin-up and tear-down timing (~5–8 minutes) for cost-control documentation                                                     | 29/11/2026 | 29/11/2026      | Cost Control Log                          |
 
 ### Week 8 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Validated the reusable Terraform blueprint for spinning up and tearing down the entire Project V AWS stack in ~5–8 minutes.
+- Confirmed private VPC isolation between the EC2 application host and RDS PostgreSQL 16 (`pgvector`), keeping database port `5432` closed to the public internet.
+- Verified that the S3 Knowledge Vault bucket enforces AES-256 encryption, `BucketOwnerEnforced` ownership, and full public-access blocking.
+- Completed integration tests for multi-agent streaming, database connectivity, and S3 object storage while

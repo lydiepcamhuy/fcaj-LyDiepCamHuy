@@ -1,58 +1,28 @@
 ---
-title: "Worklog Tuần 12"
-date: 2024-01-01
-weight: 2
+title: "Nhật ký Tuần 12"
+date: 2026-12-22
+weight: 12
 chapter: false
-pre: " <b> 1.12 </b> "
+pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-### Mục tiêu tuần 12:
+### Mục tiêu Tuần 12:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Hoàn thiện truy vấn RAG theo tài liệu cụ thể ngay trong khung soạn chat.
+- Đóng gói kho Hugo cá nhân `fcaj-report`, gộp tài liệu chung của Project V và sửa đường dẫn ảnh cục bộ.
+- Kiểm tra bản xem trước Hugo và đẩy bản báo cáo đã đồng bộ cuối cùng lên GitHub.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Kiểm tra nạp tài liệu lên Amazon S3 <br> - Đối chiếu embedding từng đoạn và kết quả truy xuất với Amazon RDS PostgreSQL 16 (`pgvector`) | 23/12/2026 | 23/12/2026 | Ghi chú tích hợp S3 & RDS |
+| 3 | - Thêm bộ chọn tài liệu cụ thể trong khung soạn chat cho truy vấn RAG theo phạm vi <br> - Kiểm chứng độ bám ngữ cảnh và đảm bảo truy vấn chỉ giới hạn trong tài liệu đã chọn | 30/12/2026 | 30/12/2026 | Ghi chú Chat Composer & RAG |
+| 4 | - **Thực hành:** <br>&emsp; + Sao chép template sạch vào `fcaj-report` không mang lịch sử `.git` cũ <br>&emsp; + Gộp `project-v-shared-pack` (`2-Proposal`, `5-Workshop`, `static/files`, `static/images`) <br>&emsp; + Chạy xem trước cục bộ với `hugo.exe server -D` | 31/12/2026 | 31/12/2026 | Workspace cục bộ `fcaj-report` |
+| 5 | - Sửa đường dẫn ảnh proposal từ `/images/...` về `/images/...` để tránh 404 <br> - Rà soát lại `1-Worklog` (`1.5`–`1.12`), `6-Self-evaluation` và `7-Feedback` | 31/12/2026 | 31/12/2026 | `content/2-Proposal/_index.md` |
+| 6 | - Gom thay đổi sạch, commit và push lên `https://github.com/lydiepcamhuy/fcaj-LyDiepCamHuy` <br> - Xác nhận toàn bộ ảnh, PDF và mục Markdown hiển thị đúng trên trạng thái repo cuối | 31/12/2026 | 31/12/2026 | Kho lưu trữ GitHub |
 
+### Thành tựu Tuần 12:
 
-### Kết quả đạt được tuần 12:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Hoàn thiện tính năng chọn tài liệu cho RAG theo phạm vi dựa trên lưu trữ S3 và truy xuất PostgreSQL `pgvector`.
+- Đóng gói gọn kho Hugo `fcaj-report` đã gộp tài liệu chung và sửa đường dẫn ảnh để sơ đồ hiển thị chuẩn.
+- Hoàn tất toàn bộ nhật ký từ Tuần 5 đến Tuần 12 và đồng bộ bản cuối lên GitHub cá nhân.

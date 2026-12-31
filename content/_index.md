@@ -14,7 +14,7 @@ chapter: false
 
 &emsp; **Phone Number:** 0938319238
 
-&emsp; **Email:** huyldcgcs220811@fpt.edu.vn
+&emsp; **Email:** willdiep2222@gmail.com
 
 &emsp; **University:** University of FPT Greenwich 
 

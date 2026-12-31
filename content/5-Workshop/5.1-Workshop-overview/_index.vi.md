@@ -28,7 +28,7 @@ Trong các phần tiếp theo của bài lab, bạn sẽ thực hành trực ti�
 
 #### Sơ đồ kiến trúc
 
-![Kiến trúc Giải pháp AWS của Project V](/fcaj-internship-report/images/project-v-architecture.png)
+![Kiến trúc Giải pháp AWS của Project V](/images/project-v-architecture.png)
 
 *Kiến trúc Giải pháp AWS của Project V tại ap-southeast-1 (Singapore) — ngăn xếp zero-SSH quản lý bằng Terraform gồm Amazon EC2 (Caddy HTTPS), Amazon RDS PostgreSQL 16 (pgvector) nội bộ, S3 Knowledge Vault, SSM, Amazon CloudWatch Logs và GitHub Actions OIDC tùy chọn.*
 

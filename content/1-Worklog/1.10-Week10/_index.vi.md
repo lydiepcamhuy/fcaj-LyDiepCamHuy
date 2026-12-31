@@ -1,59 +1,29 @@
 ---
-title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+title: "Nhật ký Tuần 10"
+date: 2026-12-08
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 10:
 
-### Mục tiêu tuần 10:
+- Cứng hóa xác thực, giới hạn tần suất (rate limit) và bộ kiểm soát hạn mức trước đợt rà soát cuối.
+- Hỗ trợ ghi đè nhà cung cấp mô hình thủ công và sắp xếp thứ tự ưu tiên trong các module streaming/model.
+- Đồng bộ các khóa cấu hình cập nhật lên AWS Systems Manager Parameter Store dưới dạng `SecureString`.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Công việc thực hiện trong tuần:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Triển khai API ghi đè provider thủ công và thứ tự ưu tiên <br> - Cập nhật module streaming và chọn model để áp dụng cấu hình ghi đè ổn định | 08/12/2026 | 08/12/2026 | Ghi chú định tuyến model |
+| 3 | - Bổ sung lớp bảo vệ xác thực và rate limit cho production <br> - Hoàn thiện `server/.env.example` với đầy đủ biến môi trường và mô tả | 08/12/2026 | 08/12/2026 | Ghi chú bảo mật & cấu hình |
+| 4 | - **Thực hành:** <br>&emsp; + Đồng bộ khóa cấu hình mới từ `server/.env.example` lên AWS SSM Parameter Store (`/project-v/prod/*`) <br>&emsp; + Lưu mục nhạy cảm dạng `SecureString` và kiểm tra phiên bản tham số | 10/12/2026 | 10/12/2026 | Tài liệu AWS Systems Manager |
+| 5 | - Kiểm tra giả định cứng hóa reverse proxy cho Caddy HTTPS trên EC2 <br> - Rà soát quy tắc CORS, giới hạn kích thước request và cấu trúc lỗi | 11/12/2026 | 11/12/2026 | Ghi chú Caddy & Express |
+| 6 | - Kiểm thử phản hồi rate limit và xử lý vượt hạn mức <br> - Chạy kiểm tra che giấu dữ liệu nhạy cảm để không rò rỉ khóa/token trong log hoặc phản hồi | 12/12/2026 | 12/12/2026 | Danh sách kiểm tra bảo mật |
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Thành tựu Tuần 10:
 
-
-### Kết quả đạt được tuần 10:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Bổ sung tính năng ghi đè nhà cung cấp mô hình thủ công và thứ tự ưu tiên giúp chủ động điều phối khi lỗi hoặc biến động chi phí.
+- Cứng hóa xác thực và rate limit cho production đồng thời hoàn thiện `server/.env.example` để tái lập môi trường dễ dàng.
+- Đồng bộ tham số cập nhật lên AWS SSM Parameter Store (`SecureString`) có thể truy vết phiên bản.
+- Xác nhận xử lý vượt hạn mức và cơ chế lọc dữ liệu nhạy cảm trước khi xuất ra log hoặc API.

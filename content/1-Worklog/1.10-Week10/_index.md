@@ -1,57 +1,29 @@
 ---
 title: "Week 10 Worklog"
-date: 2024-01-01
-weight: 2
+date: 2026-12-08
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
-
 
 ### Week 10 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Harden production authentication, rate-limiting, and quota guards before final review.
+- Support manual model-provider overrides and priority ordering across streaming and model modules.
+- Sync updated runtime configuration keys into AWS Systems Manager Parameter Store as `SecureString` parameters.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Day | Task                                                                                                                                                                                                                                      | Start Date | Completion Date | Reference Material                        |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ----------------------------------------- |
+| 2   | - Implement manual provider override APIs and priority ordering <br> - Update streaming and model-selection modules to honor operator overrides cleanly                                                                             | 08/12/2026 | 08/12/2026      | Model Routing Notes                       |
+| 3   | - Add production authentication and rate-limit guards <br> - Complete `server/.env.example` with all required runtime variables and descriptions                                                                                           | 08/12/2026 | 08/12/2026      | Security & Config Notes                   |
+| 4   | - **Practice:** <br>&emsp; + Sync new configuration keys from `server/.env.example` into AWS SSM Parameter Store (`/project-v/prod/*`) <br>&emsp; + Store sensitive entries as `SecureString` and verify parameter revisions             | 10/12/2026 | 10/12/2026      | AWS Systems Manager Docs                  |
+| 5   | - Verify reverse-proxy hardening assumptions for Caddy HTTPS on EC2 <br> - Check CORS rules, request-size limits, and error payloads                                                                                                       | 11/12/2026 | 11/12/2026      | Caddy & Express Notes                     |
+| 6   | - Test rate-limit responses and quota-exceeded handling <br> - Run redaction checks so no secrets, tokens, or raw keys leak into logs or responses                                                                                       | 12/12/2026 | 12/12/2026      | Security Checklist                        |
 
 ### Week 10 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Added manual model-provider override support and priority ordering so operators can steer routing during outages or cost spikes.
+- Hardened production authentication and rate-limiting guards while completing `server/.env.example` for reproducible setup.
+- Synchronized updated parameters into AWS SSM Parameter Store (`SecureString`) with traceable revisions.
+- Confirmed quota-exceeded handling and redaction safeguards to keep sensitive values out of logs and API responses.

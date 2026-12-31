@@ -1,58 +1,27 @@
 ---
-title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký Tuần 6"
+date: 2026-11-10
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 6:
 
-### Mục tiêu tuần 6:
+- Xây dựng khung API Express cốt lõi kèm xác thực và xử lý lỗi tập trung.
+- Chuẩn bị ranh giới mạng VPC, security group và giả định proxy cho lưu lượng HTTPS sau Caddy trên EC2.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Công việc thực hiện trong tuần:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Xây dựng khung API Express và lớp xác thực: <br>&emsp; + Cấu trúc router theo module <br>&emsp; + Middleware xác thực và kiểm tra token <br>&emsp; + Vùng bắt lỗi tập trung <br>&emsp; + Endpoint kiểm tra sức khỏe (`healthcheck`) | 10/11/2026 | 10/11/2026 | Ghi chú API Backend |
+| 3 | - Thực hành mạng VPC trên AWS Management Console: <br>&emsp; + Kiểm tra subnet công khai/riêng tư và route table <br>&emsp; + Rà soát security group (mở 80/443 công khai, đóng SSH cổng 22 mặc định) | 11/11/2026 | 11/11/2026 | Tài liệu AWS VPC & EC2 |
+| 4 | - Kiểm thử luồng đăng nhập/phiên cục bộ <br> - Kiểm tra CORS và header bảo mật <br> - Xác minh hành vi `trust proxy` trước khi đi qua reverse proxy Caddy | 13/11/2026 | 13/11/2026 | Ghi chú Express & Caddy |
+| 5 | - Đồng bộ nhánh tính năng với kho lưu trữ chung <br> - Viết commit rõ ràng cho khung API <br> - Chia sẻ hướng dẫn chạy cục bộ cho nhóm | 15/11/2026 | 15/11/2026 | Lịch sử PR GitHub |
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Thành tựu Tuần 6:
 
-
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Hoàn thiện khung API Express gọn gàng với middleware xác thực, xử lý lỗi tập trung và endpoint healthcheck.
+- Xác nhận tư duy mạng VPC và nguyên tắc giới hạn cổng vào trước khi chạy sau Caddy HTTPS trên EC2.
+- Kiểm chứng hành vi xác thực và header proxy cục bộ trước khi ghép luồng streaming và điều phối đa tác tử.
+- Giữ các nhánh Git đồng bộ và ghi nhận tài liệu thiết lập để cả nhóm dễ phối hợp.

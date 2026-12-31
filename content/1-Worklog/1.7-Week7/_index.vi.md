@@ -1,59 +1,30 @@
 ---
-title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký Tuần 7"
+date: 2026-11-17
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 7:
 
-### Mục tiêu tuần 7:
+- Bảo vệ khóa BYOK do người dùng cung cấp bằng mã hóa mạnh khi lưu trữ.
+- Triển khai ghi log telemetry theo từng model, kiểm soát hạn mức ngày, streaming SSE đa tác tử có thể hủy và chuyển đổi dự phòng (`failover`).
+- Đồng bộ định dạng log JSON có cấu trúc với Amazon CloudWatch Logs (`/project-v/prod`) và driver `awslogs` của Docker.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Công việc thực hiện trong tuần:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Triển khai vòng khóa mã hóa cục bộ bằng AES-256-GCM <br> - Xây dựng bộ ghi telemetry theo model và bộ kiểm soát hạn mức ngày `O(1)` <br> - **Thực hành:** <br>&emsp; + Kiểm tra mã hóa/giải mã hai chiều <br>&emsp; + Kiểm thử chặn khi chạm ngưỡng hạn mức | 17/11/2026 | 17/11/2026 | Ghi chú mã hóa & telemetry |
+| 3 | - Triển khai streaming SSE đa tác tử hỗ trợ hủy qua `AbortController` <br> - Đảm bảo khi client ngắt kết nối thì yêu cầu phía trên được hủy và giải phóng tài nguyên kịp thời | 17/11/2026 | 17/11/2026 | Tài liệu SSE Streaming |
+| 4 | - Biên dịch máy trạng thái LangGraph <br> - Triển khai bộ điều phối ý định (`supervisor router`) để phân luồng và rẽ nhánh đa tác tử | 19/11/2026 | 19/11/2026 | Ghi chú điều phối tác tử |
+| 5 | - Mở endpoint streaming SSE đa tác tử <br> - Bổ sung định dạng failover khi nhà cung cấp LLM lỗi hoặc quá thời gian chờ | 19/11/2026 | 19/11/2026 | Ghi chú tích hợp API |
+| 6 | - Đồng bộ cấu trúc JSON của `telemetry_logs` với Amazon CloudWatch Logs (`/project-v/prod`) và driver `awslogs` <br> - Rà soát giả định xoay vòng khóa trước khi tích hợp SSM Parameter Store | 21/11/2026 | 21/11/2026 | Tài liệu Amazon CloudWatch Logs |
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Thành tựu Tuần 7:
 
-
-### Kết quả đạt được tuần 7:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Bảo vệ khóa API BYOK bằng mã hóa AES-256-GCM thay vì lưu khóa dạng văn bản thuần.
+- Bổ sung theo dõi telemetry theo model và bộ kiểm soát hạn mức ngày `O(1)` giúp kiểm soát chi phí.
+- Hoàn tất biên dịch máy trạng thái LangGraph và bộ điều phối ý định cho luồng đa tác tử.
+- Cung cấp streaming SSE có thể hủy bằng `AbortController` cùng định dạng failover gọn khi gặp sự cố nhà cung cấp.
+- Chuẩn hóa log JSON để gửi trực tiếp lên Amazon CloudWatch Logs (`/project-v/prod`) qua `awslogs`.

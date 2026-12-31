@@ -1,59 +1,28 @@
 ---
-title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
+title: "Nhật ký Tuần 9"
+date: 2026-12-01
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+### Mục tiêu Tuần 9:
 
-### Mục tiêu tuần 9:
+- Tổng hợp số liệu telemetry trực tiếp và gắn trace xuyên suốt các bước thực thi.
+- Cấu hình thời gian lưu log và mẫu truy vấn trên Amazon CloudWatch Logs Insights.
+- Thu hẹp quyền IAM theo nguyên tắc tối thiểu cho EC2 instance profile.
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+### Công việc thực hiện trong tuần:
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Tích hợp tổng hợp telemetry trực tiếp và lan truyền trace xuyên suốt luồng <br> - Đối chiếu số token, độ trễ và chuyển bước giữa giao diện và API <br> - Xử lý lại các ca biên của trace rollup | 02/12/2026 | 02/12/2026 | Ghi chú quan sát & tracing |
+| 3 | - **Thực hành:** <br>&emsp; + Truy vấn sự kiện mẫu trên Amazon CloudWatch Logs Insights (`/project-v/prod`) <br>&emsp; + Cấu hình chính sách lưu log 7 ngày để kiểm soát chi phí <br>&emsp; + Kiểm tra phân tích log JSON có cấu trúc | 03/12/2026 | 03/12/2026 | Tài liệu Amazon CloudWatch Console |
+| 4 | - Rà soát IAM policy của EC2 instance profile: <br>&emsp; + Giới hạn quyền đọc đúng các tham số SSM cần thiết <br>&emsp; + Khoanh vùng quyền gửi log CloudWatch <br>&emsp; + Giới hạn thao tác S3 trong bucket Knowledge Vault | 05/12/2026 | 05/12/2026 | Khuyến nghị bảo mật AWS IAM |
+| 5 | - Chụp ảnh màn hình telemetry, trace và Console làm minh chứng kỹ thuật <br> - Cập nhật trạng thái công việc và ghi chú trên bảng theo dõi của nhóm | 07/12/2026 | 07/12/2026 | Bảng dự án & tài nguyên báo cáo |
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Thành tựu Tuần 9:
 
-
-### Kết quả đạt được tuần 9:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Hoàn thiện tổng hợp telemetry trực tiếp và workflow trace giúp quan sát rõ từng lượt chạy tác tử.
+- Thiết lập chính sách lưu CloudWatch Logs 7 ngày và kiểm chứng truy vấn Logs Insights để giữ chi phí hợp lý.
+- Thu hẹp quyền IAM của EC2 instance profile theo hướng tối thiểu trên SSM Parameter Store, CloudWatch Logs và S3.
+- Rút ngắn thời gian chẩn đoán độ trễ và lỗi định tuyến mà không cần mở phiên SSH trực tiếp lên máy chủ.

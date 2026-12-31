@@ -80,7 +80,7 @@ Project V runs a containerized web stack in ap-southeast-1 (Singapore) with stri
 You can view the live estimate on the [AWS Pricing Calculator] https://calculator.aws/#/estimate?id=8c2e71734d5147827573f926fa9d6f0b9d536047, 
 
 or open the 
-[Budget Estimation File (PDF)](/fcaj-internship-report/images/project-v-budget.pdf).
+[Budget Estimation File (PDF)](/images/project-v-budget.pdf).
 
 ### Infrastructure Costs
 - **AWS Services (ap-southeast-1 — Singapore, 24/7 On-Demand before Free Tier credits):**    
