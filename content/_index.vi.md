@@ -7,23 +7,23 @@ chapter: false
 
 # Báo cáo thực tập
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Văn A
+&emsp; **Họ và tên:** Lý Diệp Cẩm Huy
 
-&emsp; **Số điện thoại:** 0989888999
+&emsp; **Số điện thoại:** 0938319238
 
-&emsp; **Email:** Anguyenvan@gmail.com
+&emsp; **Email:** willdiep2222@gmail.com
 
-&emsp; **Trường:** Đại học Sư phạm Kỹ thuật TP.HCM
+&emsp; **Trường:** University of FPT Greenwich 
 
-&emsp; **Ngành:** Công nghệ thông tin
+&emsp; **Ngành:** Information Technology
 
-&emsp; **Lớp:** AWS082025
+&emsp; **Lớp:** T2_FA26
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
 &emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
 
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
+&emsp; **Thời gian thực tập:** Từ ngày 01/11/2026 đến 31/12/2026
 
 ![Ảnh đại diện của bạn](/fcaj-LyDiepCamHuy/images/avatar.png)
 
